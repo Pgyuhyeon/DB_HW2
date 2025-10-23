@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <%- include('../components/header') %>
+        <main>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2><%= title %></h2>
+            </div>
+
+            <% if (typeof message !== 'undefined' && message) { %>
+                <div class="alert alert-success" role="alert">
+                    <%= message %>
+                </div>
+            <% } %>
+
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="alert alert-danger" role="alert">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <div class="card">
+                <div class="card-body">
+                    <% if (reservations && reservations.length > 0) { %>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Reservation ID</th>
+                                        <th>Book Title</th>
+                                        <th>Author</th>
+                                        <th>Reservation Date</th>
+                                        <th>Status</th>
+                                        <th>Book Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% reservations.forEach(reservation => { %>
+                                        <tr>
+                                            <td><%= reservation.id %></td>
+                                            <td><%= reservation.book_title %></td>
+                                            <td><%= reservation.book_author %></td>
+                                            <td><%= reservation.ReservationDate %></td>
+                                            <td>
+                                                <span class="badge <%= reservation.Status === 'active' ? 'bg-primary' : 'bg-secondary' %>">
+                                                    <%= reservation.Status %>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge <%= reservation.book_status === 'available' ? 'bg-success' : 'bg-warning' %>">
+                                                    <%= reservation.book_status %>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <form action="/reservations/<%= reservation.id %>/cancel" method="POST" style="display: inline;">
+                                                    <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                    <% } else { %>
+                        <div class="text-center py-4">
+                            <p class="text-muted">No reservations found.</p>
+                            <a href="/books" class="btn btn-primary">Browse Books</a>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

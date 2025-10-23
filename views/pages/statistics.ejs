@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <%- include('../components/header') %>
+        <main>
+            <!-- 월별 대출 통계 -->
+            <div class="card mb-3">
+                <h2 class="mb-3">Monthly Loan Statistics (Last 12 Months)</h2>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Loan Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% monthlyStats.forEach(stat => { %>
+                            <tr>
+                                <td><%= stat.month %></td>
+                                <td><%= stat.loan_count %></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 연체자 통계 -->
+            <div class="card mb-3">
+                <h2 class="mb-3">Overdue Statistics</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Overdue Users</h5>
+                                <h3 class="text-danger"><%= overdueStats.overdue_users %></h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Overdue Books</h5>
+                                <h3 class="text-danger"><%= overdueStats.overdue_books %></h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Avg Overdue Days</h5>
+                                <h3 class="text-warning"><%= Math.round(overdueStats.avg_overdue_days) %></h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
